@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ "$SKIP_SPOTLESS" = "true" ]; then
+  echo "⚠️ Spotless skipped (SKIP_SPOTLESS=true)"
+  exit 0
+fi
+
+echo "🔍 Running Spotless formatting check..."
+mvn spotless:apply
+
+if ! git diff --quiet; then
+  echo "✨ Spotless reformatted files. Please commit again."
+  exit 1
+fi
+echo "✅ Spotless check passed"
+exit 0
